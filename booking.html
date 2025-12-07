@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MoonBean Booking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-cover bg-center font-sans" style="background-image: url('https://www.luxurylifestylemag.co.uk/wp-content/uploads/2023/08/roundhill-accommodations-image-632cd297c6088.jpg');">
+
+<div class="bg-black bg-opacity-50 min-h-screen p-6">
+
+    <h1 class="text-4xl font-bold text-yellow-200 text-center mb-8">MoonBean Booking Dashboard</h1>
+
+    <!-- Create Booking Form -->
+    <div class="mb-10 p-6 rounded-lg bg-black bg-opacity-30 max-w-xl mx-auto shadow-lg">
+        <h2 class="text-2xl font-bold mb-4 text-yellow-200 text-center">Book Your Stay</h2>
+        <form id="createForm" class="grid grid-cols-1 gap-4" onsubmit="event.preventDefault(); addBooking();">
+            <input type="text" name="guest_name" placeholder="Full Name" class="border border-yellow-200 bg-transparent text-yellow-200 p-2 rounded" required>
+
+            <select name="room_type" id="room_type" class="border border-yellow-200 bg-transparent text-yellow-200 p-2 rounded" required>
+                <option value="" disabled selected>Select Room Type</option>
+                <option value="Standard">Standard</option>
+                <option value="Deluxe">Deluxe</option>
+                <option value="Suite">Suite</option>
+                <option value="Presidential">Presidential</option>
+            </select>
+
+            <input type="date" name="check_in" class="border border-yellow-200 bg-yellow-50 bg-opacity-20 text-yellow-900 p-2 rounded" required>
+            <input type="date" name="check_out" class="border border-yellow-200 bg-yellow-50 bg-opacity-20 text-yellow-900 p-2 rounded" required>
+
+            <input type="number" name="guests_count" placeholder="Guests" class="border border-yellow-200 bg-transparent text-yellow-200 p-2 rounded" required>
+
+            <input type="number" name="price" id="price" placeholder="Price" class="border border-yellow-200 bg-transparent text-yellow-200 p-2 rounded" readonly required>
+
+            <button type="submit" class="bg-yellow-600 hover:bg-yellow-500 text-black font-semibold px-4 py-2 rounded transition w-full">Reserve Now</button>
+        </form>
+    </div>
+
+    <!-- Bookings Display -->
+    <div id="bookings" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+</div>
+
+<!-- Update Modal -->
+<div id="updateModal" class="fixed inset-0 bg-black bg-opacity-70 hidden items-center justify-center z-50">
+    <div class="bg-black bg-opacity-80 p-6 rounded shadow-lg w-96 relative">
+        <h2 class="text-2xl font-bold mb-4 text-yellow-200 text-center">Update Booking</h2>
+        <form id="updateForm" class="grid grid-cols-1 gap-4" onsubmit="event.preventDefault(); submitUpdate();">
+            <input type="hidden" name="id" id="update_id">
+
+            <input type="text" name="guest_name" id="update_guest_name" class="border border-yellow-200 bg-transparent text-yellow-200 p-2 rounded" placeholder="Full Name" required>
+
+            <select name="room_type" id="update_room_type" class="border border-yellow-200 bg-transparent text-yellow-200 p-2 rounded" required>
+                <option value="Standard">Standard</option>
+                <option value="Deluxe">Deluxe</option>
+                <option value="Suite">Suite</option>
+                <option value="Presidential">Presidential</option>
+            </select>
+
+            <input type="date" name="check_in" id="update_check_in" class="border border-yellow-200 bg-yellow-50 bg-opacity-20 text-yellow-900 p-2 rounded" required>
+            <input type="date" name="check_out" id="update_check_out" class="border border-yellow-200 bg-yellow-50 bg-opacity-20 text-yellow-900 p-2 rounded" required>
+
+            <input type="number" name="guests_count" id="update_guests_count" class="border border-yellow-200 bg-transparent text-yellow-200 p-2 rounded" placeholder="Guests" required>
+
+            <input type="number" name="price" id="update_price" class="border border-yellow-200 bg-transparent text-yellow-200 p-2 rounded" placeholder="Price" readonly required>
+
+            <input type="hidden" name="status" id="update_status">
+
+            <div class="flex justify-between">
+                <button type="button" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="bg-yellow-500 text-black px-4 py-2 rounded hover:bg-yellow-400">Update</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Standard room prices
+    const roomPrices = {
+        "Standard": 100,
+        "Deluxe": 200,
+        "Suite": 350,
+        "Presidential": 500
+    };
+
+    // Auto-update price on room selection
+    document.getElementById('room_type').addEventListener('change', function() {
+        document.getElementById('price').value = roomPrices[this.value] || '';
+    });
+    document.getElementById('update_room_type').addEventListener('change', function() {
+        document.getElementById('update_price').value = roomPrices[this.value] || '';
+    });
+
+    // Load bookings
+    function loadBookings() {
+        fetch('read_bookings.php')
+            .then(res => res.json())
+            .then(data => {
+                const container = document.getElementById('bookings');
+                container.innerHTML = '';
+                data.forEach(b => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-black bg-opacity-30 text-yellow-200 p-4 rounded shadow-lg hover:scale-105 transition transform';
+                    card.innerHTML = `
+                        <h3 class="font-bold text-xl mb-2">${b.guest_name}</h3>
+                        <p><strong>Room:</strong> ${b.room_type}</p>
+                        <p><strong>Check In:</strong> ${b.check_in}</p>
+                        <p><strong>Check Out:</strong> ${b.check_out}</p>
+                        <p><strong>Guests:</strong> ${b.guests_count}</p>
+                        <p><strong>Price:</strong> $${b.price}</p>
+                        <p><strong>Status:</strong> ${b.status}</p>
+                        <div class="mt-2 flex gap-2">
+                            <button class="bg-red-700 hover:bg-red-600 text-yellow-100 px-3 py-1 rounded" onclick="deleteBooking(${b.id})">Delete</button>
+                            <button class="bg-yellow-700 hover:bg-yellow-500 text-black px-3 py-1 rounded" onclick="openUpdateModal(${b.id})">Update</button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            });
+    }
+
+    // Create booking
+    function addBooking() {
+        let formData = new FormData(document.getElementById('createForm'));
+        fetch('create_booking.php', { method: 'POST', body: formData })
+            .then(res => res.json())
+            .then(msg => { alert(msg.message || msg.error); loadBookings(); });
+    }
+
+    // Delete booking
+    function deleteBooking(id) {
+        if (!confirm('Are you sure you want to delete this booking?')) return;
+        let formData = new FormData();
+        formData.append('id', id);
+        fetch('delete_booking.php', { method: 'POST', body: formData })
+            .then(res => res.json())
+            .then(msg => { alert(msg.message || msg.error); loadBookings(); });
+    }
+
+    // Open update modal
+    function openUpdateModal(id) {
+        fetch('read_bookings.php')
+            .then(res => res.json())
+            .then(data => {
+                const b = data.find(x => x.id == id);
+                if (!b) return;
+                document.getElementById('update_id').value = b.id;
+                document.getElementById('update_guest_name').value = b.guest_name;
+                document.getElementById('update_room_type').value = b.room_type;
+                document.getElementById('update_check_in').value = b.check_in;
+                document.getElementById('update_check_out').value = b.check_out;
+                document.getElementById('update_guests_count').value = b.guests_count;
+                document.getElementById('update_price').value = b.price;
+                document.getElementById('update_status').value = b.status;
+                document.getElementById('updateModal').classList.remove('hidden');
+                document.getElementById('updateModal').classList.add('flex');
+            });
+    }
+
+    // Close modal
+    function closeModal() {
+        document.getElementById('updateModal').classList.add('hidden');
+        document.getElementById('updateModal').classList.remove('flex');
+    }
+
+    // Submit update
+    function submitUpdate() {
+        let formData = new FormData(document.getElementById('updateForm'));
+        fetch('update_booking.php', { method: 'POST', body: formData })
+            .then(res => res.json())
+            .then(msg => {
+                alert(msg.message || msg.error);
+                closeModal();
+                loadBookings();
+            });
+    }
+
+    window.onload = loadBookings;
+</script>
+
+</body>
+</html>
