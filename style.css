@@ -1,0 +1,69 @@
+/* -------------------- General styling for all pages -------------------- */
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #fff; /* default text color for contrast */
+}
+
+.container {
+    background-color: rgba(0, 0, 0, 0.6); /* semi-transparent overlay */
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 10px;
+    max-width: 1200px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #fff;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+th {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+tr:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* -------------------- Page-specific backgrounds -------------------- */
+
+/* test_form.html */
+body.test-form {
+    background-image: url('https://www.il.kayak.com/Nice-Hotels.3472.hotel.ksp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* read_bookings.php */
+body.read-bookings-page {
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmCv-LgkeKAw-T32_-3o3dzf7HdKcZZOzT8g&s');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* test_update.html */
+body.test-update {
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTb3cef9SCnWdOGeMBQHmUG0Q4rqhaUpswq4A&s');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* test_delete.html */
+body.test-delete {
+    background-image: url('https://media-cdn.tripadvisor.com/media/photo-s/06/28/1d/dc/medina-palms.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}

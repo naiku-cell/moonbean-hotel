@@ -4,6 +4,64 @@
     <meta charset="UTF-8">
     <title>MoonBean Booking</title>
     <script src="https://cdn.tailwindcss.com"></script>
+<style>
+    /* Make all form fields readable */
+    .booking-input {
+        background: rgba(255, 255, 255, 0.85) !important;
+        color: #222 !important;
+        border: 1px solid #e5c07b !important;
+        padding: 10px !important;
+        border-radius: 8px !important;
+        width: 100%;
+        font-size: 16px;
+    }
+
+    /* Date inputs specifically */
+    input[type="date"] {
+        background: rgba(255, 255, 255, 0.9) !important;
+        color: #333 !important;
+        border-radius: 8px !important;
+        padding: 10px !important;
+        width: 100%;
+    }
+
+    /* Fix select dropdown visibility */
+    select {
+        background: rgba(255, 255, 255, 0.9) !important;
+        color: #333 !important;
+        padding: 10px !important;
+        border-radius: 8px !important;
+    }
+
+    /* Center form nicely */
+    .form-container {
+        background: rgba(0, 0, 0, 0.45);
+        padding: 20px;
+        border-radius: 12px;
+        backdrop-filter: blur(3px);
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+        h1 {
+            font-size: 26px !important;
+        }
+
+        h2 {
+            font-size: 22px !important;
+        }
+
+        .booking-input {
+            font-size: 16px !important;
+        }
+
+        button {
+            font-size: 16px !important;
+            padding: 14px !important;
+        }
+    }
+</style>
+
 </head>
 <body class="bg-cover bg-center font-sans" style="background-image: url('https://www.luxurylifestylemag.co.uk/wp-content/uploads/2023/08/roundhill-accommodations-image-632cd297c6088.jpg');">
 
@@ -25,8 +83,25 @@
                 <option value="Presidential">Presidential</option>
             </select>
 
-            <input type="date" name="check_in" class="border border-yellow-200 bg-yellow-50 bg-opacity-20 text-yellow-900 p-2 rounded" required>
-            <input type="date" name="check_out" class="border border-yellow-200 bg-yellow-50 bg-opacity-20 text-yellow-900 p-2 rounded" required>
+           <div class="relative">
+    <label class="absolute -top-3 left-2 bg-black bg-opacity-40 px-2 text-yellow-200 text-sm rounded">
+        Check-In
+    </label>
+    <input type="date" name="check_in"
+        class="border border-yellow-200 bg-yellow-50 bg-opacity-20 text-black p-2 rounded w-full"
+        required>
+</div>
+
+
+            <div class="relative">
+    <label class="absolute -top-3 left-2 bg-black bg-opacity-40 px-2 text-yellow-200 text-sm rounded">
+        Check-Out
+    </label>
+    <input type="date" name="check_out"
+        class="border border-yellow-200 bg-yellow-50 bg-opacity-20 text-black p-2 rounded w-full"
+        required>
+</div>
+
 
             <input type="number" name="guests_count" placeholder="Guests" class="border border-yellow-200 bg-transparent text-yellow-200 p-2 rounded" required>
 
@@ -77,10 +152,10 @@
 <script>
     // Standard room prices
     const roomPrices = {
-        "Standard": 100,
-        "Deluxe": 200,
-        "Suite": 350,
-        "Presidential": 500
+        "Standard": 10000,
+        "Deluxe": 20000,
+        "Suite": 35000,
+        "Presidential": 50000
     };
 
     // Auto-update price on room selection
@@ -120,12 +195,20 @@
     }
 
     // Create booking
-    function addBooking() {
-        let formData = new FormData(document.getElementById('createForm'));
-        fetch('create_booking.php', { method: 'POST', body: formData })
-            .then(res => res.json())
-            .then(msg => { alert(msg.message || msg.error); loadBookings(); });
-    }
+   function addBooking() {
+    let formData = new FormData(document.getElementById('createForm'));
+
+    fetch('create_booking.php', { method: 'POST', body: formData })
+        .then(res => res.json())
+        .then(msg => {
+            showNotification(msg.message || msg.error, msg.error ? "error" : "success");
+            loadBookings();
+        })
+        .catch(err => {
+            showNotification("Error communicating with server", "error");
+        });
+}
+
 
     // Delete booking
     function deleteBooking(id) {
@@ -176,7 +259,32 @@
     }
 
     window.onload = loadBookings;
+function showNotification(message, type = "success") {
+    const box = document.getElementById("notifyBox");
+
+    box.textContent = message;
+
+    // Set colors based on type
+    if (type === "success") {
+        box.className = "fixed bottom-5 right-5 bg-green-600 text-white px-4 py-2 rounded shadow-lg text-sm";
+    } else {
+        box.className = "fixed bottom-5 right-5 bg-red-600 text-white px-4 py-2 rounded shadow-lg text-sm";
+    }
+
+    // Show
+    box.classList.remove("hidden");
+
+    // Hide after 3 seconds
+    setTimeout(() => {
+        box.classList.add("hidden");
+    }, 3000);
+}
+
 </script>
+<!-- Success / Error Notification -->
+<div id="notifyBox"
+     class="hidden fixed bottom-5 right-5 bg-green-600 text-white px-4 py-2 rounded shadow-lg text-sm">
+</div>
 
 </body>
 </html>

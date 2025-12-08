@@ -1,27 +1,30 @@
-<form action="update_booking.php" method="POST">
-    <label>ID to update:</label>
-    <input type="number" name="id" required><br><br>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verify Booking</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-cover bg-center font-sans" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTb3cef9SCnWdOGeMBQHmUG0Q4rqhaUpswq4A&s');">
 
-    <label>Guest Name:</label>
-    <input type="text" name="guest_name"><br><br>
+<div class="bg-black bg-opacity-50 min-h-screen flex items-center justify-center p-6">
+    <div class="bg-black bg-opacity-30 p-6 rounded-lg shadow-lg max-w-md w-full">
 
-    <label>Room Type:</label>
-    <input type="text" name="room_type"><br><br>
+        <h1 class="text-3xl font-bold text-yellow-200 text-center mb-6">Verify Booking</h1>
 
-    <label>Check-in:</label>
-    <input type="date" name="check_in"><br><br>
+        <form id="verifyForm" action="update_booking.php" method="get" class="grid grid-cols-1 gap-4">
+            <input type="number" name="id" placeholder="Booking ID" required 
+                   class="border border-yellow-200 bg-transparent text-yellow-200 p-2 rounded">
+            <input type="text" name="guest_name" placeholder="Guest Name" required 
+                   class="border border-yellow-200 bg-transparent text-yellow-200 p-2 rounded">
+            <button type="submit" class="bg-yellow-600 hover:bg-yellow-500 text-black font-semibold px-4 py-2 rounded transition">
+                Verify Booking
+            </button>
+        </form>
 
-    <label>Check-out:</label>
-    <input type="date" name="check_out"><br><br>
+    </div>
+</div>
 
-    <label>Guests:</label>
-    <input type="number" name="guests_count"><br><br>
-
-    <label>Price:</label>
-    <input type="number" name="price" step="0.01"><br><br>
-
-    <label>Status:</label>
-    <input type="text" name="status"><br><br>
-
-    <button type="submit">Update Booking</button>
-</form>
+</body>
+</html>

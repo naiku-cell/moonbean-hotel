@@ -2,6 +2,57 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+    /* Base styles (affects all devices) */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        font-size: 18px;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* MOBILE VIEW */
+    @media (max-width: 768px) {
+        body {
+            font-size: 16px;
+        }
+
+        h1 {
+            font-size: 26px;
+        }
+
+        h2 {
+            font-size: 20px;
+        }
+
+        p, label, input, button {
+            font-size: 16px;
+        }
+
+        .container {
+            width: 100%;
+            padding: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+        }
+    }
+</style>
+
+
     <title>MoonBean Hotel</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
