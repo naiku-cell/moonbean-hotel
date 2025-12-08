@@ -2,9 +2,42 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>MoonBean Booking</title>
     <script src="https://cdn.tailwindcss.com"></script>
 <style>
+    body {
+    font-family: Arial, sans-serif;
+    font-size: 1rem; /* base font size */
+    line-height: 1.5;
+}
+
+/* Make headings larger on small screens */
+h1, h2, h3 {
+    font-size: 2rem; /* adjusts on smaller screens automatically */
+}
+
+/* Optional: responsive text for smaller devices */
+@media (max-width: 600px) {
+    body {
+        font-size: 0.9rem;
+    }
+    h1 {
+        font-size: 1.5rem;
+    }
+    h2 {
+        font-size: 1.2rem;
+    }
+}
+
+input, select, textarea, button {
+    padding: 0.7rem;
+    font-size: 1rem;
+    width: 100%; /* makes them fill the screen nicely */
+    box-sizing: border-box;
+}
+
     /* Make all form fields readable */
     .booking-input {
         background: rgba(255, 255, 255, 0.85) !important;
